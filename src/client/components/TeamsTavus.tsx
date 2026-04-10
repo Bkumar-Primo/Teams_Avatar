@@ -11,7 +11,6 @@ export default function TeamsTavus() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [liveShareReady, setLiveShareReady] = useState(false);
-  const [context, setContext] = useState("");
 
   // Live Share States
   const [roomState, setRoomState] = useState<LiveState | null>(null);
@@ -44,7 +43,7 @@ export default function TeamsTavus() {
           
           const { container } = await liveShare.joinContainer(schema as any);
 
-          // 1. Setup Room URL Sync
+          // Setup Room URL Sync
           const rState = container.initialObjects.roomState as LiveState;
           rState.on("stateChanged", (value: unknown) => {
             if (typeof value === "string" && value) setSharedRoomUrl(value);
@@ -53,7 +52,7 @@ export default function TeamsTavus() {
           if (rState.state) setSharedRoomUrl(rState.state as string);
           setRoomState(rState);
 
-          // 2. Setup Global Mute Sync
+          // Setup Global Mute Sync
           const mState = container.initialObjects.muteState as LiveState;
           mState.on("stateChanged", (value: unknown) => {
             setIsGlobalMuted(!!value);
@@ -101,7 +100,7 @@ export default function TeamsTavus() {
     setRoomUrl("");
     setConversationId("");
     setSharedRoomUrl("");
-    if (muteState) await muteState.set(false); // Reset mute state
+    if (muteState) await muteState.set(false);
   };
 
   const shareToEveryone = useCallback(async () => {
@@ -137,13 +136,12 @@ export default function TeamsTavus() {
     }
   }, [roomState, roomUrl]);
 
-  // Handle Global Mute Button Click
   const handleToggleAvatarMute = useCallback(() => {
     const newState = !isGlobalMuted;
     if (muteState) {
       muteState.set(newState);
     } else {
-      setIsGlobalMuted(newState); // Fallback for local testing
+      setIsGlobalMuted(newState);
     }
   }, [isGlobalMuted, muteState]);
 
